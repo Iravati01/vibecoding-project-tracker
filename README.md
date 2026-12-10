@@ -50,7 +50,8 @@ Replace `<tag-name>` with the tag for the milestone you just finished — see th
 
 | #   | Tag                    | What it means                                                                                    |
 | --- | ---------------------- | ------------------------------------------------------------------------------------------------ |
-| 1   | `git-linked`           | Repo registered on the portal, webhook delivers test ping                                        |
+| 1   | `git-linked`           | Repo registered on the portal, webhook delivers test ping                                        | 
+git linked - Done
 | 2   | `prd-done`             | PRD reviewed, TODOs filled in (you + your AI teammates)                                          |
 | 3   | `design-done`          | DESIGN.md filled in, color tokens pasted into `tailwind.config.js` (right after or alongside M2) |
 | 4   | `data-model`           | Four-column board renders with 3-4 mock tasks                                                    |
