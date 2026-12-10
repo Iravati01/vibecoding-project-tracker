@@ -1,117 +1,162 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react'
 
-/**
- * Vibecoding Project Tracker — starter scaffold.
- *
- * This file is intentionally almost empty. The boilerplate (Vite, React,
- * Tailwind) is configured for you, plus a few shared constants and a
- * localStorage helper. Everything visible on screen, you build.
- *
- * Where to start (build sequence in Phase 3):
- *   - M4  data-model    : render the four columns and the task cards below.
- *   - M5  crud-modal    : add the "+" button modal and the edit-on-click modal.
- *   - M6  tag-style     : feature vs. bug color coding (uses DESIGN.md §2 colors).
- *   - M7  task-owner    : assignee badge (you or an AI teammate) + "Hand off to..." dropdown.
- *   - M8  due-tint      : color cards by due date (uses DESIGN.md §2 due-state colors).
- *   - M9  context       : a curated Context briefing field on the modal.
- *   - M10 copy-prompt   : a "Copy as Prompt Context" button that serializes the task + context.
- *   - M11 project-deliverables : the Anchor Board above the Kanban.
- *   - M12 secret-sauce  : the one open-ended thing that makes your tracker yours.
- *
- * Search the file for `TODO M<n>` to find the right hook for each milestone.
- */
-
-/**
- * @typedef {Object} Task
- * @property {string} id
- * @property {string} title
- * @property {string} description
- * @property {'feature'|'bug'} type
- * @property {'todo'|'in-progress'|'review'|'done'} status
- * @property {string} assignee
- * @property {string|null} dueDate     ISO 'YYYY-MM-DD'
- * @property {string} createdDate      ISO 'YYYY-MM-DD'
- */
-
-// The four columns of the board, in render order.
-// Use these IDs everywhere — do not invent new ones.
-export const STAGES = [
-  { id: 'todo',        label: 'To Do' },
+// The four columns of the board. `status` on each task matches one of these ids.
+const COLUMNS = [
+  { id: 'todo', label: 'To Do' },
   { id: 'in-progress', label: 'In Progress' },
-  { id: 'review',      label: 'Review' },
-  { id: 'done',        label: 'Done' },
-];
+  { id: 'review', label: 'Review' },
+  { id: 'done', label: 'Done' },
+]
 
-// Replace these placeholders with your name and your AI teammates from PRD §8 before M4.
-// They become the only valid values for `Task.assignee`.
-export const TEAM = ['Your name', 'AI teammate 1', 'AI teammate 2'];
+const STORAGE_KEY = 'kanban-tasks'
 
-/**
- * A tiny localStorage hook — survives reloads, no library needed.
- *
- * Usage:
- *   const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', []);
- */
-export function useLocalStorage(key, initialValue) {
-  const [value, setValue] = useState(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      return raw != null ? JSON.parse(raw) : initialValue;
-    } catch {
-      return initialValue;
+// Sample tasks, used only when localStorage has nothing saved yet.
+const SAMPLE_TASKS = [
+  {
+    id: 1,
+    title: 'Design login page',
+    description: 'Sketch and build the login form with email and password.',
+    type: 'feature',
+    status: 'todo',
+    assignee: 'Iravati Dhavale',
+    dueDate: '2026-12-18',
+    createdDate: '2026-12-10',
+  },
+  {
+    id: 2,
+    title: 'Fix broken save button',
+    description: 'The save button does nothing on the settings screen.',
+    type: 'bug',
+    status: 'in-progress',
+    assignee: 'Cursor',
+    dueDate: '2026-12-14',
+    createdDate: '2026-12-08',
+  },
+  {
+    id: 3,
+    title: 'Add dark mode',
+    description: 'Let users switch between light and dark themes.',
+    type: 'feature',
+    status: 'review',
+    assignee: 'Claude',
+    dueDate: '2026-12-20',
+    createdDate: '2026-12-05',
+  },
+  {
+    id: 4,
+    title: 'Fix typo on homepage',
+    description: 'The hero heading has a spelling mistake.',
+    type: 'bug',
+    status: 'done',
+    assignee: 'Iravati Dhavale',
+    dueDate: '2026-12-09',
+    createdDate: '2026-12-03',
+  },
+]
+
+// Read tasks from localStorage. If nothing is saved (or it's broken), use the samples.
+function loadTasks() {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY)
+    if (saved) {
+      return JSON.parse(saved)
     }
-  });
-
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      /* quota or private-mode error — silently ignore for hackathon */
-    }
-  }, [key, value]);
-
-  return [value, setValue];
+  } catch (error) {
+    console.error('Could not read tasks from localStorage:', error)
+  }
+  return SAMPLE_TASKS
 }
 
-export default function App() {
-  // TODO M4 data-model:
-  //   const [tasks, setTasks] = useLocalStorage('vibetracker.tasks', [/* 3-4 seed tasks */]);
-  //
-  // TODO M5 crud-modal:
-  //   const [editing, setEditing] = useState(null);
-  //
-  // TODO M11 project-deliverables:
-  //   const [anchors, setAnchors] = useLocalStorage('vibetracker.anchors', [...]);
+function App() {
+  const [tasks, setTasks] = useState(loadTasks)
+
+  // Save tasks every time they change.
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks))
+  }, [tasks])
 
   return (
-    <div className="min-h-screen p-6">
-      <header className="mb-6 flex items-end justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Vibecoding Project Tracker
-          </h1>
-          <p className="text-sm text-slate-500">
-            {/* Replace this line with your tracker name from PRD §11. */}
-            Starter
-          </p>
-        </div>
-      </header>
+    <div style={styles.page}>
+      <h1 style={styles.heading}>Kanban Board</h1>
 
-      {/* TODO M11 project-deliverables: render the Anchor Board (Presentation / Demo / Report / Documentation) above the board. */}
+      <div style={styles.board}>
+        {COLUMNS.map((column) => {
+          // Only show the tasks that belong in this column.
+          const columnTasks = tasks.filter((task) => task.status === column.id)
 
-      {/*
-        TODO M4 data-model:
-          Render a Kanban board with the four columns from STAGES.
-          Each column should display the tasks whose status matches its id.
-          Pre-populate 3-4 mock tasks so the board isn't empty on first load.
+          return (
+            <div key={column.id} style={styles.column}>
+              <h2 style={styles.columnTitle}>
+                {column.label} ({columnTasks.length})
+              </h2>
 
-        TODO M5 crud-modal:
-          Add a "+" button that opens a modal with every Task field.
-          Clicking a card should open the same modal in edit mode.
-      */}
-      <main className="flex h-64 items-center justify-center rounded-lg border-2 border-dashed border-slate-300 text-slate-400">
-        Build the four-column board here · M4
-      </main>
+              {columnTasks.map((task) => (
+                <div key={task.id} style={styles.card}>
+                  <strong>{task.title}</strong>
+                  <p style={styles.assignee}>{task.assignee}</p>
+                  <span
+                    style={{
+                      ...styles.badge,
+                      background: task.type === 'bug' ? '#fde2e2' : '#dbeafe',
+                      color: task.type === 'bug' ? '#b91c1c' : '#1d4ed8',
+                    }}
+                  >
+                    {task.type}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )
+        })}
+      </div>
     </div>
-  );
+  )
 }
+
+// Simple inline styles to keep everything in one file.
+const styles = {
+  page: {
+    fontFamily: 'system-ui, sans-serif',
+    padding: '24px',
+    background: '#f5f5f7',
+    minHeight: '100vh',
+    boxSizing: 'border-box',
+  },
+  heading: {
+    margin: '0 0 24px',
+  },
+  board: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(4, 1fr)',
+    gap: '16px',
+    alignItems: 'start',
+  },
+  column: {
+    background: '#e9e9ee',
+    borderRadius: '8px',
+    padding: '12px',
+  },
+  columnTitle: {
+    fontSize: '16px',
+    margin: '0 0 12px',
+  },
+  card: {
+    background: '#ffffff',
+    borderRadius: '6px',
+    padding: '12px',
+    marginBottom: '10px',
+    boxShadow: '0 1px 2px rgba(0, 0, 0, 0.12)',
+  },
+  assignee: {
+    margin: '6px 0 8px',
+    fontSize: '14px',
+    color: '#555',
+  },
+  badge: {
+    fontSize: '12px',
+    padding: '2px 8px',
+    borderRadius: '10px',
+  },
+}
+
+export default App
