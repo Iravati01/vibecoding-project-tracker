@@ -99,6 +99,7 @@ Re-deploys happen automatically on every push to `main`.
 
 Once M9 (`context`) is done, keep the Context field of each real task up to date as you work. By the end of the hackathon you should have a handful of curated context blocks on real tasks — those can become part of your Module 6 "Vibe Coding History" deliverable. Free credit, just by using your own tool.
 
----
+Git linked-Done
 
+---
 *UXDM Hackathon 2026 · Prof. Dr. Ignacio Alvarez*
