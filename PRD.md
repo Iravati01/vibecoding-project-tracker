@@ -108,14 +108,14 @@ You own every milestone. Work through them in this order. The last column is opt
 | # | Tag | Title | Lead AI teammate (optional) |
 |---|---|---|---|
 | 3 | `design-done` | Design system + voice (DESIGN.md) | none: design taste is yours |
-| 4 | `data-model` | Task model + board view | `<TODO>` |
-| 5 | `crud-modal` | Add / edit / delete modal | `<TODO>` |
-| 6 | `tag-style` | Feature / bug colors | `<TODO>` |
-| 7 | `task-owner` | Owner indicator + handoff (you or an AI teammate) | `<TODO>` |
-| 8 | `due-tint` | Due-date color tinting | `<TODO>` |
-| 9 | `context` | Context field on the task modal | `<TODO>` |
-| 10 | `copy-prompt` | "Copy as Prompt Context" button | `<TODO>` |
-| 11 | `project-deliverables` | Deliverable Anchor Board | `<TODO>` |
+| 4 | `data-model` | Task model + board view | `<4 columns + sample tasks>` |
+| 5 | `crud-modal` | Add / edit / delete modal | `<Add/edit/delete modal>` |
+| 6 | `tag-style` | Feature / bug colors | `<Colour & icons>` |
+| 7 | `task-owner` | Owner indicator + handoff (you or an AI teammate) | `<owner badge & handoff>` |
+| 8 | `due-tint` | Due-date color tinting | `<Colour rules>` |
+| 9 | `context` | Context field on the task modal | `<Claude - content box>` |
+| 10 | `copy-prompt` | "Copy as Prompt Context" button | `<Claude-Markdown context button>` |
+| 11 | `project-deliverables` | Deliverable Anchor Board | `<project-delivareables>` |
 | 12 | `secret-sauce` | The one thing that makes it yours | none: the idea is yours |
 | 13 | `pitch-ready` | Demo + pitch rehearsal | none: your own voice |
 
@@ -140,9 +140,9 @@ Keep the Context field of each real task up to date as you work. By the end of t
 
 Fill in:
 
-- **Tracker name:** `<TODO>`
-- **Tagline (one sentence):** `<TODO>`
-- **Tracker URL after deploy:** `<TODO>` (Vercel will give it to you)
+- **Tracker name:** `TrackIt`
+- **Tagline (one sentence):** `Turn scattered AI prompts and task into a clear, shippable Kanban`
+- **Tracker URL after deploy:** `https://...vercel.app` (Vercel will give it to you)
 
 ## 12. Out of scope (do not build)
 
