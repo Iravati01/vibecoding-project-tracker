@@ -4,9 +4,23 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Tweak in M6 (tag-style) and M8 (due-tint)
-        feature: '#10B981', // emerald
-        bug: '#DC2626',     // crimson
+        // Brand & surfaces
+        'brand-primary': '#1E293B',
+        'brand-accent': '#0F766E',
+        'surface-page': '#F8F7F4',
+        'surface-card': '#FFFFFF',
+        'text-primary': '#18181B',
+        'text-muted': '#64748B',
+
+        // Task type (M6 tag-style)
+        feature: '#0284C7',
+        bug: '#E11D48',
+
+        // Due-date states (M8 due-tint)
+        'due-safe': '#0D9488',
+        'due-warning': '#D97706',
+        'due-overdue': '#DC2626',
+        'due-neutral': '#94A3B8',
       },
     },
   },

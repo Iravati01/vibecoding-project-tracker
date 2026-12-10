@@ -1,6 +1,6 @@
-# Vibecoding Project Tracker — Design
+Vibecoding Project Tracker — Design
 
-**Status:** Hackathon starter design doc · fill in the **`<TODO>`** sections before you tag `design-done`.
+**Status:** Hackathon starter design doc · completed for `design-done`.
 
 **Why this file exists.** This tracker is your tool. It should look like *your* tool — not a generic Kanban with default Tailwind blue. Twenty minutes of design decisions here will be visible on every screen for as long as you use this tracker.
 
@@ -12,17 +12,17 @@
 
 One sentence that captures the feeling the tracker should leave you with.
 
-`<TODO>`
+Calm, editorial, and structured so vibecoding sprints feel clear and intentional even late at night.
 
 Two or three references that capture the vibe (links to dribbble shots, screenshots of apps you admire, Pinterest boards — anything visual):
 
-- `<TODO>`
-- `<TODO>`
-- `<TODO>`
+- Linear-style clean command-bar clarity and crisp 1px borders
+- Notion-inspired structured workspace blocks with generous whitespace
+- Editorial Swiss grid / design-system boards with restrained color accents
 
 Anti-references — what we are explicitly **not** trying to look like:
 
-- `<TODO>`
+- Cluttered enterprise Jira boards with noisy neon badges, heavy drop shadows, or crowded toolbars
 
 ## 2. Color palette
 
@@ -32,36 +32,36 @@ These are the colors the build milestones will reference. Once chosen, paste the
 
 | Token | Hex | Where it shows up |
 |---|---|---|
-| `brand-primary` | `<TODO>` | Header, "+" button, focus rings |
-| `brand-accent` | `<TODO>` | Highlights, hover states, links |
-| `surface-page` | `<TODO>` | Page background |
-| `surface-card` | `<TODO>` | Card background |
-| `text-primary` | `<TODO>` | Body text |
-| `text-muted` | `<TODO>` | Captions, dates, counts |
+| `brand-primary` | `#1E293B` | Header, "+" button, focus rings |
+| `brand-accent` | `#0F766E` | Highlights, hover states, links |
+| `surface-page` | `#F8F7F4` | Page background |
+| `surface-card` | `#FFFFFF` | Card background |
+| `text-primary` | `#18181B` | Body text |
+| `text-muted` | `#64748B` | Captions, dates, counts |
 
 ### Task type (M6 `tag-style`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `type-feature` | `<TODO>` | Cards tagged `feature` (accent stripe + icon) |
-| `type-bug` | `<TODO>` | Cards tagged `bug` (accent stripe + icon) |
+| `type-feature` | `#0284C7` | Cards tagged `feature` (accent stripe + icon) |
+| `type-bug` | `#E11D48` | Cards tagged `bug` (accent stripe + icon) |
 
 ### Due-date states (M8 `due-tint`)
 
 | Token | Hex | When used |
 |---|---|---|
-| `due-safe` | `<TODO>` | More than 2 days out |
-| `due-warning` | `<TODO>` | Less than 24 hours |
-| `due-overdue` | `<TODO>` | Past due |
-| `due-neutral` | `<TODO>` | Done (overrides date) |
+| `due-safe` | `#0D9488` | More than 2 days out |
+| `due-warning` | `#D97706` | Less than 24 hours |
+| `due-overdue` | `#DC2626` | Past due |
+| `due-neutral` | `#94A3B8` | Done (overrides date) |
 
 ## 3. Typography
 
 | Role | Font | Why |
 |---|---|---|
-| Heading | `<TODO>` | `<TODO one sentence>` |
-| Body | `<TODO>` | `<TODO one sentence>` |
-| Monospace (tags, badges, code) | `<TODO>` | `<TODO one sentence>` |
+| Heading | `Plus Jakarta Sans` | Clean, modern geometric letterforms with strong hierarchy at larger sizes. |
+| Body | `Inter` | Highly legible at small sizes across dense task cards, forms, and lists. |
+| Monospace (tags, badges, code) | `JetBrains Mono` | Distinct tabular characters that make IDs, timestamps, and prompt context easy to scan. |
 
 Suggested sizes (override only if the design demands it):
 
@@ -75,11 +75,11 @@ Suggested sizes (override only if the design demands it):
 
 One short sentence per element. These set the tone for the build phase. The modal and the anchor board should both feel like they came from this doc, whichever AI teammate generated them.
 
-- **Cards:** `<TODO>` (e.g. "Light, almost weightless; the only weight is from a 1px border, no shadow except on hover.")
-- **Buttons:** `<TODO>` (e.g. "Solid fill, no gradient, generous padding, rounded-md.")
-- **Modal:** `<TODO>` (e.g. "Centered, max-width-md, slate-900 backdrop at 50% opacity.")
-- **Empty states:** `<TODO>` (e.g. "Dashed border, muted text, never sad.")
-- **Drag affordance (if used):** `<TODO>` (e.g. "None — we use a status dropdown.")
+- **Cards:** Crisp, light cards with a subtle 1px border and gentle hover elevation rather than heavy drop shadows.
+- **Buttons:** Solid, high-contrast buttons with clear labels, comfortable padding, and `rounded-md` corners.
+- **Modal:** Centered dialog (`max-w-lg`) over a dimmed dark backdrop (`bg-slate-900/50`) with clear field grouping and obvious save/close actions.
+- **Empty states:** Calm dashed-border columns with encouraging, low-friction guidance.
+- **Drag affordance (if used):** Clear status dropdown for reliable updates, paired with subtle visual feedback if dragging is added later.
 
 ## 5. Voice / microcopy
 
@@ -87,18 +87,18 @@ Three lines of microcopy that capture the tone of the product. Keep it short —
 
 | Where | Text |
 |---|---|
-| "+" button label | `<TODO>` (e.g. "+ Task" or "Add task" or "New") |
-| Empty column placeholder | `<TODO>` (e.g. "Nothing here yet — keep going.") |
-| Toast after "Copy as Prompt Context" | `<TODO>` (e.g. "Copied. Now paste it into the AI.") |
-| Confirm-delete message | `<TODO>` (e.g. "Delete this task? You can't undo.") |
-| Handoff toast (M7 `task-owner`) | `<TODO>` (e.g. "Handed off to {name}. They've got it.") |
+| "+" button label | `+ New Task` |
+| Empty column placeholder | `Nothing here yet — add a task to get moving.` |
+| Toast after "Copy as Prompt Context" | `Context copied. Paste it into your AI chat.` |
+| Confirm-delete message | `Delete this task permanently? This can't be undone.` |
+| Handoff toast (M7 `task-owner`) | `Handed off to {name}.` |
 
 ## 6. Logo / wordmark
 
 The tracker probably doesn't need a logo, but it does need a name and a wordmark style.
 
-- **Product name:** `<TODO>` (match PRD §11 project identity)
-- **Wordmark style:** `<TODO>` (e.g. "Just the name in the heading font, brand-primary color, no icon.")
+- **Product name:** `TrackIt`
+- **Wordmark style:** Clean `TrackIt` wordmark in `Plus Jakarta Sans` semibold using `brand-primary` with a subtle `brand-accent` period or tag accent, no heavy emblem.
 
 ## 7. Out of scope (this hackathon)
 
