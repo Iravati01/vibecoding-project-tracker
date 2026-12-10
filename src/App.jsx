@@ -12,6 +12,7 @@ const COLUMNS = [
 const TYPES = ['feature', 'bug']
 const ASSIGNEES = ['Iravati Dhavale', 'Cursor', 'Claude']
 const AI_TOOLS = ['Claude', 'ChatGPT', 'Cursor', 'Lovable', 'Replit', 'Other']
+const WIP_WARN_THRESHOLD = 3
 
 const AVATAR_COLORS = {
   'Iravati Dhavale': { background: '#EDE9FE', color: '#6D28D9' },
@@ -45,7 +46,6 @@ const DEFAULT_DELIVERABLES = [
   { id: 'documentation', label: 'Documentation', url: '' },
 ]
 
-// Relative date helper so seeded due-date tints stay accurate regardless of current date.
 function daysFromToday(offsetDays) {
   const date = new Date()
   date.setDate(date.getDate() + offsetDays)
@@ -67,6 +67,13 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: 'Claude',
       contextUpdatedAt: new Date(Date.now() - 4 * 3600 * 1000).toISOString(),
+      tags: ['onboarding', 'ux'],
+      effort: 'M (3d)',
+      checklist: [
+        'Map 3 onboarding steps for new leads',
+        'Verify empty-state prompts',
+        'Review copy clarity',
+      ],
     },
     {
       id: 1002,
@@ -78,8 +85,15 @@ function buildSampleTasks() {
       dueDate: daysFromToday(1),
       createdDate: daysFromToday(-2),
       context: CONTEXT_TEMPLATE,
-      contextTool: '',
+      contextTool: 'Cursor',
       contextUpdatedAt: '',
+      tags: ['a11y', 'modal'],
+      effort: 'S (1d)',
+      checklist: [
+        'Reproduce focus trap or skip in Safari',
+        'Verify Escape closes modal cleanly',
+        'Add regression check',
+      ],
     },
     {
       id: 1003,
@@ -93,6 +107,13 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: '',
       contextUpdatedAt: '',
+      tags: ['export', 'retro'],
+      effort: 'S (1d)',
+      checklist: [
+        'Escape commas and quotes in CSV cells',
+        'Respect active board filters',
+        'Trigger clean browser download',
+      ],
     },
 
     // In Progress (3 tasks)
@@ -119,6 +140,13 @@ function buildSampleTasks() {
 - Verify clipboard fallback for non-HTTPS local previews and confirm toast feedback triggers reliably.`,
       contextTool: 'Claude',
       contextUpdatedAt: new Date(Date.now() - 25 * 60 * 1000).toISOString(),
+      tags: ['ai-handoff', 'markdown'],
+      effort: 'M (2d)',
+      checklist: [
+        'Format title, description, and context into Markdown',
+        'Support clipboard API with fallback',
+        'Show toast confirmation',
+      ],
     },
     {
       id: 1005,
@@ -128,7 +156,7 @@ function buildSampleTasks() {
       status: 'in-progress',
       assignee: 'Cursor',
       dueDate: daysFromToday(-1),
-      createdDate: daysFromToday(-4),
+      createdDate: daysFromToday(-9),
       context: `## Background
 - Sidebar sticky positioning caused horizontal bleed on narrow mobile viewports.
 
@@ -142,6 +170,13 @@ function buildSampleTasks() {
 - Verify touch scrolling and modal input zoom behavior on Safari.`,
       contextTool: 'Cursor',
       contextUpdatedAt: new Date(Date.now() - 2 * 3600 * 1000).toISOString(),
+      tags: ['mobile', 'css'],
+      effort: 'S (1d)',
+      checklist: [
+        'Reproduce horizontal overflow at 375px width',
+        'Eliminate unintended horizontal scroll',
+        'Check sticky header spacing',
+      ],
     },
     {
       id: 1006,
@@ -155,6 +190,13 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: 'Lovable',
       contextUpdatedAt: '',
+      tags: ['deliverables', 'pitch'],
+      effort: 'S (1d)',
+      checklist: [
+        'Render 4 deliverable cards above board',
+        'Toggle status dot when URL is non-empty',
+        'Persist URLs in localStorage',
+      ],
     },
 
     // Review (3 tasks)
@@ -170,6 +212,13 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: 'Cursor',
       contextUpdatedAt: new Date(Date.now() - 6 * 3600 * 1000).toISOString(),
+      tags: ['due-date', 'ux'],
+      effort: 'S (1d)',
+      checklist: [
+        'Map >2d, <24h, overdue, and done states',
+        'Keep card contrast legible',
+        'Verify past-due done stays neutral',
+      ],
     },
     {
       id: 1008,
@@ -183,6 +232,12 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: 'Claude',
       contextUpdatedAt: '',
+      tags: ['toast', 'handoff'],
+      effort: 'XS (<1d)',
+      checklist: [
+        'Clear prior toast timeout on new toast',
+        'Confirm rapid handoffs show latest owner',
+      ],
     },
     {
       id: 1009,
@@ -196,6 +251,13 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: '',
       contextUpdatedAt: '',
+      tags: ['palette', 'shortcuts'],
+      effort: 'M (2d)',
+      checklist: [
+        'Bind Ctrl/Cmd+K shortcut',
+        'Filter tasks by title, owner, or status',
+        'Support quick copy and stage advance',
+      ],
     },
 
     // Done (3 tasks)
@@ -211,6 +273,12 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: '',
       contextUpdatedAt: '',
+      tags: ['storage', 'core'],
+      effort: 'S (1d)',
+      checklist: [
+        'Hydrate from localStorage safely',
+        'Persist task updates automatically',
+      ],
     },
     {
       id: 1011,
@@ -224,6 +292,12 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: 'Cursor',
       contextUpdatedAt: '',
+      tags: ['dates', 'bugfix'],
+      effort: 'XS (<1d)',
+      checklist: [
+        'Split YYYY-MM-DD parts directly',
+        'Verify consistent date display',
+      ],
     },
     {
       id: 1012,
@@ -237,6 +311,12 @@ function buildSampleTasks() {
       context: CONTEXT_TEMPLATE,
       contextTool: 'Claude',
       contextUpdatedAt: '',
+      tags: ['filters', 'search'],
+      effort: 'S (1d)',
+      checklist: [
+        'Filter by assignee, type, status, and text',
+        'Add one-click clear filters action',
+      ],
     },
   ]
 }
@@ -249,6 +329,9 @@ function normalizeTask(task) {
     context: typeof task.context === 'string' ? task.context : CONTEXT_TEMPLATE,
     contextTool: task.contextTool || '',
     contextUpdatedAt: task.contextUpdatedAt || '',
+    tags: Array.isArray(task.tags) ? task.tags : [],
+    effort: task.effort || 'S (1d)',
+    checklist: Array.isArray(task.checklist) ? task.checklist : [],
   }
 }
 
@@ -298,6 +381,9 @@ function emptyForm() {
     context: CONTEXT_TEMPLATE,
     contextTool: '',
     contextUpdatedAt: '',
+    tags: [],
+    effort: 'S (1d)',
+    checklist: [],
   }
 }
 
@@ -351,6 +437,117 @@ function getDueStatus(dueDate, status) {
   return { tintClass: '', label: 'Due in 1–2 days', isOverdue: false, isUrgent: false }
 }
 
+// Auto-Enriching Card Template helper based on title keywords.
+function buildEnrichmentFromTitle(title, currentType) {
+  const lower = (title || '').toLowerCase()
+  const isBug =
+    currentType === 'bug' ||
+    /\b(bug|fix|broken|error|crash|fail|issue|overflow|typo)\b/.test(lower)
+
+  const tags = []
+  const checklist = []
+  let effort = 'S (1d)'
+
+  if (isBug) {
+    tags.push('bugfix')
+    checklist.push('Reproduce issue with minimal steps', 'Identify root cause', 'Verify fix with no regressions')
+  } else {
+    tags.push('feature')
+    checklist.push('Define expected behavior & edge cases', 'Implement core flow', 'Verify UI & persistence')
+  }
+
+  if (/\b(safari|mobile|ios|android|responsive|css|layout)\b/.test(lower)) {
+    tags.push('responsive-ui')
+    effort = 'M (2d)'
+    checklist.push('Test viewport widths (375px & 1280px)')
+  }
+  if (/\b(auth|login|token|session|permission|security)\b/.test(lower)) {
+    tags.push('auth')
+    effort = 'L (4d)'
+    checklist.push('Check invalid/expired state handling')
+  }
+  if (/\b(api|sync|storage|export|mcp|webhook)\b/.test(lower)) {
+    tags.push('data-flow')
+    effort = 'M (2d)'
+    checklist.push('Handle empty, error, and retry states')
+  }
+  if (/\b(ai|agent|prompt|context|llm|handoff)\b/.test(lower)) {
+    tags.push('agentic-context')
+    effort = 'M (2d)'
+    checklist.push('Confirm clean pasteable Markdown output')
+  }
+
+  return {
+    type: isBug ? 'bug' : currentType,
+    tags: Array.from(new Set(tags)).slice(0, 4),
+    effort,
+    checklist: Array.from(new Set(checklist)).slice(0, 4),
+  }
+}
+
+// Probabilistic Deadline Risk & Confidence score based on due date, active load, and age.
+function getDeadlineConfidence(task, activeAssigneeCount) {
+  if (task.status === 'done') {
+    return { level: 'high', label: '98% Done', haloClass: 'halo-neutral' }
+  }
+
+  let score = 84
+  if (task.dueDate) {
+    const [y, m, d] = task.dueDate.split('-').map(Number)
+    const dueMs = new Date(y, m - 1, d, 23, 59, 59, 999).getTime()
+    const daysLeft = (dueMs - Date.now()) / (24 * 3600 * 1000)
+    if (daysLeft < 0) score -= 45
+    else if (daysLeft < 1) score -= 22
+    else if (daysLeft > 4) score += 8
+  }
+
+  if (activeAssigneeCount > WIP_WARN_THRESHOLD) {
+    score -= (activeAssigneeCount - WIP_WARN_THRESHOLD) * 12
+  }
+
+  if (task.createdDate) {
+    const [cy, cm, cd] = task.createdDate.split('-').map(Number)
+    const ageDays = (Date.now() - new Date(cy, cm - 1, cd).getTime()) / (24 * 3600 * 1000)
+    if (ageDays > 6 && task.status !== 'review') {
+      score -= 14
+    }
+  }
+
+  const clamped = Math.max(18, Math.min(96, Math.round(score)))
+
+  if (task.status === 'in-progress' && clamped >= 50) {
+    return { level: 'executing', label: `${clamped}% Conf.`, haloClass: 'halo-executing' }
+  }
+  if (task.status === 'review' && clamped >= 50) {
+    return { level: 'ready', label: `${clamped}% Ready`, haloClass: 'halo-ready' }
+  }
+  if (clamped < 55) {
+    return { level: 'risk', label: `${clamped}% At Risk`, haloClass: 'halo-risk' }
+  }
+  return { level: 'medium', label: `${clamped}% Conf.`, haloClass: '' }
+}
+
+// Stale card detection for active tasks older than 5 days.
+function isTaskStale(task) {
+  if (task.status === 'done' || !task.createdDate) return false
+  const [y, m, d] = task.createdDate.split('-').map(Number)
+  const ageDays = (Date.now() - new Date(y, m - 1, d).getTime()) / (24 * 3600 * 1000)
+  return ageDays >= 5
+}
+
+// Dynamic WIP warning message for an assignee.
+function getWipGuardrailWarning(assignee, tasks, editingId) {
+  const activeForAssignee = tasks.filter(
+    (t) => t.assignee === assignee && t.status !== 'done' && t.id !== editingId
+  ).length
+  const projected = activeForAssignee + 1
+  if (projected > WIP_WARN_THRESHOLD) {
+    const slipDays = projected - WIP_WARN_THRESHOLD
+    return `WIP Guardrail: ${assignee} will have ${projected} active tasks (threshold ${WIP_WARN_THRESHOLD}), risking ~${slipDays}d slip.`
+  }
+  return ''
+}
+
 // Milestone 9: Format relative timestamp for contextUpdatedAt.
 function formatTimeAgo(isoString) {
   if (!isoString) return ''
@@ -379,8 +576,16 @@ function buildContextMarkdown(task) {
     lines.push('', task.description.trim())
   }
 
+  if (task.effort) {
+    lines.push('', `**Estimated Effort:** ${task.effort}`)
+  }
+
   if (task.contextTool) {
-    lines.push('', `**Target AI Tool:** ${task.contextTool}`)
+    lines.push(`**Target AI Tool:** ${task.contextTool}`)
+  }
+
+  if (Array.isArray(task.checklist) && task.checklist.length > 0) {
+    lines.push('', '## Checklist', ...task.checklist.map((item) => `- [ ] ${item}`))
   }
 
   const contextBody = (task.context || CONTEXT_TEMPLATE).trim()
@@ -395,7 +600,7 @@ async function copyTextToClipboard(text) {
       await navigator.clipboard.writeText(text)
       return true
     } catch {
-      // Fall through to execCommand fallback.
+      // Fallback below.
     }
   }
   const textarea = document.createElement('textarea')
@@ -413,6 +618,49 @@ async function copyTextToClipboard(text) {
   }
   document.body.removeChild(textarea)
   return copied
+}
+
+// Parse natural-language query commands ("group by owner", "urgent", "blocked", etc.)
+function parseNlQuery(queryText) {
+  const raw = queryText.trim().toLowerCase()
+  const groupByOwner =
+    /\bgroup\s+by\s+(owner|assignee|person|agent)\b/.test(raw) ||
+    /\bswimlanes?\s+(by\s+)?(owner|assignee)\b/.test(raw)
+
+  const wantsUrgent = /\b(urgent|overdue|due\s*soon|blocker|blocking|at\s*risk|risk)\b/.test(raw)
+  const wantsStale = /\b(stale|stuck|old)\b/.test(raw)
+
+  let matchedAssignee = ''
+  for (const name of ASSIGNEES) {
+    const firstName = name.split(' ')[0].toLowerCase()
+    if (raw.includes(name.toLowerCase()) || raw.includes(firstName)) {
+      matchedAssignee = name
+      break
+    }
+  }
+
+  let matchedType = ''
+  if (/\bbugs?\b/.test(raw)) matchedType = 'bug'
+  else if (/\bfeatures?\b/.test(raw)) matchedType = 'feature'
+
+  const cleanedSearch = raw
+    .replace(/\bgroup\s+by\s+(owner|assignee|person|agent)\b/g, '')
+    .replace(/\bswimlanes?\s+(by\s+)?(owner|assignee)\b/g, '')
+    .replace(/\b(show\s+me|everything|tasks?|for|with|only)\b/g, '')
+    .replace(/\b(urgent|overdue|due\s*soon|blocker|blocking|at\s*risk|risk|stale|stuck|old)\b/g, '')
+    .replace(/\b(bugs?|features?)\b/g, '')
+    .replace(/\b(iravati|dhavale|cursor|claude)\b/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+
+  return {
+    groupByOwner,
+    wantsUrgent,
+    wantsStale,
+    matchedAssignee,
+    matchedType,
+    cleanedSearch,
+  }
 }
 
 // ---------- Small icon components ----------
@@ -550,8 +798,12 @@ function App() {
   const [typeFilter, setTypeFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
 
-  // Milestone 12 (secret-sauce): Focus Urgent mode + AI Handoff Command Palette (Cmd/Ctrl+K).
+  // Natural-language query & view state.
+  const [nlQuery, setNlQuery] = useState('')
   const [urgentOnly, setUrgentOnly] = useState(false)
+  const [isDigestOpen, setIsDigestOpen] = useState(false)
+
+  // Quick-launch Command Palette (Cmd/Ctrl+K).
   const [isPaletteOpen, setIsPaletteOpen] = useState(false)
   const [paletteQuery, setPaletteQuery] = useState('')
   const paletteInputRef = useRef(null)
@@ -584,7 +836,7 @@ function App() {
     return () => clearTimeout(timer)
   }, [toast])
 
-  // Global Cmd/Ctrl+K shortcut to open the AI Handoff Command Palette.
+  // Global Cmd/Ctrl+K shortcut to open the Command Palette.
   useEffect(() => {
     function handleGlobalShortcut(event) {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
@@ -594,13 +846,14 @@ function App() {
           if (next) setPaletteQuery('')
           return next
         })
-      } else if (event.key === 'Escape' && isPaletteOpen) {
-        setIsPaletteOpen(false)
+      } else if (event.key === 'Escape') {
+        if (isPaletteOpen) setIsPaletteOpen(false)
+        if (isDigestOpen) setIsDigestOpen(false)
       }
     }
     window.addEventListener('keydown', handleGlobalShortcut)
     return () => window.removeEventListener('keydown', handleGlobalShortcut)
-  }, [isPaletteOpen])
+  }, [isPaletteOpen, isDigestOpen])
 
   useEffect(() => {
     if (isPaletteOpen && paletteInputRef.current) {
@@ -654,7 +907,31 @@ function App() {
       })
       return
     }
+    if (name === 'title' && editingId === null && value.trim().length >= 4) {
+      const enriched = buildEnrichmentFromTitle(value, form.type)
+      setForm((prev) => ({
+        ...prev,
+        title: value,
+        type: enriched.type,
+        tags: prev.tags.length > 0 ? prev.tags : enriched.tags,
+        effort: enriched.effort,
+        checklist: prev.checklist.length > 0 ? prev.checklist : enriched.checklist,
+      }))
+      return
+    }
     setForm({ ...form, [name]: value })
+  }
+
+  function handleApplyAutoEnrich() {
+    const enriched = buildEnrichmentFromTitle(form.title, form.type)
+    setForm((prev) => ({
+      ...prev,
+      type: enriched.type,
+      tags: enriched.tags,
+      effort: enriched.effort,
+      checklist: enriched.checklist,
+    }))
+    showToast('Auto-enriched checklist, tags, and effort.')
   }
 
   function handleSave(event) {
@@ -670,6 +947,9 @@ function App() {
       context: typeof form.context === 'string' ? form.context : CONTEXT_TEMPLATE,
       contextTool: form.contextTool || '',
       contextUpdatedAt: form.contextUpdatedAt || '',
+      tags: Array.isArray(form.tags) ? form.tags : [],
+      effort: form.effort || 'S (1d)',
+      checklist: Array.isArray(form.checklist) ? form.checklist : [],
     }
 
     if (editingId === null) {
@@ -709,7 +989,14 @@ function App() {
         task.id === taskId ? { ...task, assignee: newAssignee } : task
       )
     )
-    showToast(`Handed off to ${newAssignee}.`)
+    const activeCount = tasks.filter(
+      (t) => t.assignee === newAssignee && t.status !== 'done' && t.id !== taskId
+    ).length
+    if (activeCount >= WIP_WARN_THRESHOLD) {
+      showToast(`Handed off to ${newAssignee} (${activeCount + 1} active tasks).`)
+    } else {
+      showToast(`Handed off to ${newAssignee}.`)
+    }
   }
 
   // Milestone 10: Copy task Markdown prompt block to clipboard.
@@ -729,7 +1016,7 @@ function App() {
     )
   }
 
-  // Milestone 12 (secret-sauce): One-click stage advance with automatic context copy on In Progress.
+  // One-click stage advance with automatic context copy on In Progress.
   async function handleAdvanceStage(task, event) {
     if (event) {
       event.stopPropagation()
@@ -753,18 +1040,32 @@ function App() {
     setAssigneeFilter('all')
     setTypeFilter('all')
     setStatusFilter('all')
+    setNlQuery('')
     setUrgentOnly(false)
   }
 
-  // Apply all sidebar filters + Urgent Focus mode.
+  // Parse natural-language prompt & apply filters.
+  const nlParsed = parseNlQuery(nlQuery)
   const searchText = search.trim().toLowerCase()
+
   const visibleTasks = tasks.filter((task) => {
     if (assigneeFilter !== 'all' && task.assignee !== assigneeFilter) return false
     if (typeFilter !== 'all' && task.type !== typeFilter) return false
     if (statusFilter !== 'all' && task.status !== statusFilter) return false
     if (urgentOnly && !getDueStatus(task.dueDate, task.status).isUrgent) return false
+
+    if (nlParsed.matchedAssignee && task.assignee !== nlParsed.matchedAssignee) return false
+    if (nlParsed.matchedType && task.type !== nlParsed.matchedType) return false
+    if (nlParsed.wantsUrgent && !getDueStatus(task.dueDate, task.status).isUrgent) return false
+    if (nlParsed.wantsStale && !isTaskStale(task)) return false
+
+    if (nlParsed.cleanedSearch) {
+      const nlHaystack = `${task.title} ${task.description} ${(task.tags || []).join(' ')} ${task.context || ''}`.toLowerCase()
+      if (!nlHaystack.includes(nlParsed.cleanedSearch)) return false
+    }
+
     if (searchText) {
-      const haystack = `${task.title} ${task.description} ${task.context || ''} ${displayId(task.id)}`.toLowerCase()
+      const haystack = `${task.title} ${task.description} ${task.context || ''} ${(task.tags || []).join(' ')} ${displayId(task.id)}`.toLowerCase()
       if (!haystack.includes(searchText)) return false
     }
     return true
@@ -775,18 +1076,23 @@ function App() {
     assigneeFilter !== 'all' ||
     typeFilter !== 'all' ||
     statusFilter !== 'all' ||
+    nlQuery.trim() !== '' ||
     urgentOnly
 
-  // Sprint Readiness metrics for Secret Sauce bar.
+  // Sprint Readiness & Triage metrics.
   const doneCount = tasks.filter((t) => t.status === 'done').length
   const completionPct = tasks.length > 0 ? Math.round((doneCount / tasks.length) * 100) : 0
   const urgentCount = tasks.filter((t) => getDueStatus(t.dueDate, t.status).isUrgent).length
-  const aiActiveCount = tasks.filter(
-    (t) => t.status !== 'done' && (t.assignee === 'Claude' || t.assignee === 'Cursor')
-  ).length
+  const staleTasks = tasks.filter(isTaskStale)
+
+  const activeCountsByAssignee = ASSIGNEES.reduce((acc, name) => {
+    acc[name] = tasks.filter((t) => t.assignee === name && t.status !== 'done').length
+    return acc
+  }, {})
 
   const readyDeliverablesCount = deliverables.filter((d) => d.url.trim() !== '').length
   const contextUpdatedAgo = formatTimeAgo(form.contextUpdatedAt)
+  const wipWarning = getWipGuardrailWarning(form.assignee, tasks, editingId)
 
   // Command palette matches.
   const paletteNeedle = paletteQuery.trim().toLowerCase()
@@ -796,6 +1102,140 @@ function App() {
       .toLowerCase()
       .includes(paletteNeedle)
   })
+
+  // Swimlanes: either 4 status columns or 3 owner lanes when NL query asks to group by owner.
+  const boardLanes = nlParsed.groupByOwner
+    ? ASSIGNEES.map((name) => ({
+        id: name,
+        label: `${name} (${activeCountsByAssignee[name] || 0} active)`,
+        filterFn: (task) => task.assignee === name,
+      }))
+    : COLUMNS.map((col) => ({
+        id: col.id,
+        label: col.label,
+        filterFn: (task) => task.status === col.id,
+      }))
+
+  function renderTaskCard(task) {
+    const dueInfo = getDueStatus(task.dueDate, task.status)
+    const confidence = getDeadlineConfidence(task, activeCountsByAssignee[task.assignee] || 0)
+    const stale = isTaskStale(task)
+    const nextCol = getNextStatus(task.status)
+
+    return (
+      <article
+        key={task.id}
+        className={[
+          'kb-card',
+          task.type === 'bug' ? 'kb-card-bug' : 'kb-card-feature',
+          dueInfo.tintClass,
+          confidence.haloClass,
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        tabIndex={0}
+        role="button"
+        onClick={() => openEditModal(task)}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && event.target === event.currentTarget) {
+            openEditModal(task)
+          }
+        }}
+      >
+        {/* Top row: task id + confidence + type badge */}
+        <div className="kb-card-top">
+          <div className="kb-card-badges">
+            <span className="kb-task-id">#{displayId(task.id)}</span>
+            <span className={`kb-conf-pill kb-conf-${confidence.level}`}>
+              {confidence.label}
+            </span>
+            {stale && (
+              <span className="kb-stale-pill" title="Active for 5+ days — consider splitting or unblocking">
+                Stale
+              </span>
+            )}
+          </div>
+          <span
+            className={
+              task.type === 'bug' ? 'kb-badge kb-badge-bug' : 'kb-badge kb-badge-feature'
+            }
+          >
+            {task.type === 'bug' ? <BugIcon /> : <SparkleIcon />}
+            {task.type === 'bug' ? 'Bug' : 'Feature'}
+          </span>
+        </div>
+
+        {/* Title + description preview */}
+        <h3 className="kb-card-title">{task.title}</h3>
+        {task.description && <p className="kb-card-desc">{task.description}</p>}
+
+        {/* Meta row: Copy Context + One-Click Stage Advance */}
+        <div className="kb-meta">
+          <button
+            type="button"
+            className="kb-copy-btn"
+            onClick={(event) => handleCopyContext(task, event)}
+            title="Copy Markdown prompt context"
+          >
+            <CopyIcon />
+            Copy Context
+          </button>
+
+          {nextCol && (
+            <button
+              type="button"
+              className="kb-advance-btn"
+              onClick={(event) => handleAdvanceStage(task, event)}
+              title={`Move directly to ${nextCol.label}`}
+            >
+              → {nextCol.label}
+            </button>
+          )}
+        </div>
+
+        {/* Bottom row: avatar, due date, handoff */}
+        <div className="kb-card-bottom">
+          <span
+            className="kb-avatar"
+            style={AVATAR_COLORS[task.assignee]}
+            title={task.assignee}
+          >
+            {getInitials(task.assignee)}
+          </span>
+
+          {task.dueDate && (
+            <span
+              className={`kb-due ${dueInfo.tintClass ? `kb-due-pill ${dueInfo.tintClass}` : ''}`}
+              title={dueInfo.label}
+            >
+              <CalendarIcon />
+              {formatDate(task.dueDate)}
+              {dueInfo.isOverdue && <AlertIcon />}
+            </span>
+          )}
+
+          <div className="kb-spacer" />
+
+          <select
+            className="kb-handoff"
+            value=""
+            aria-label={`Hand off ${task.title}`}
+            onClick={(event) => event.stopPropagation()}
+            onChange={(event) => handleHandoff(task.id, event.target.value)}
+          >
+            <option value="" disabled>
+              Hand off to...
+            </option>
+            {ASSIGNEES.filter((name) => name !== task.assignee).map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </article>
+    )
+  }
 
   return (
     <div className="kb-app">
@@ -819,11 +1259,19 @@ function App() {
         <button
           type="button"
           className="kb-cmd-trigger"
+          onClick={() => setIsDigestOpen(true)}
+          title="View 24h Async Standup & Triage Digest"
+        >
+          <span>24h Digest</span>
+        </button>
+        <button
+          type="button"
+          className="kb-cmd-trigger"
           onClick={() => {
             setPaletteQuery('')
             setIsPaletteOpen(true)
           }}
-          title="Open AI Handoff Command Palette (Ctrl+K)"
+          title="Open Quick Handoff Command Palette (Ctrl+K)"
         >
           <CommandIcon />
           <span>Quick Handoff</span>
@@ -970,11 +1418,11 @@ function App() {
             </div>
           </section>
 
-          {/* Milestone 12 (secret-sauce): Live Sprint Readiness & Focus Strip */}
-          <section className="kb-pulse-bar" aria-label="Sprint readiness and quick focus">
+          {/* Sprint Readiness & Natural-Language View Bar */}
+          <section className="kb-pulse-bar" aria-label="Sprint readiness and natural language query">
             <div className="kb-pulse-progress">
               <div className="kb-pulse-labels">
-                <span className="kb-pulse-heading">Sprint Velocity</span>
+                <span className="kb-pulse-heading">Sprint Completion</span>
                 <span className="kb-pulse-stat">
                   {doneCount}/{tasks.length} done ({completionPct}%)
                 </span>
@@ -987,27 +1435,42 @@ function App() {
               </div>
             </div>
 
-            <div className="kb-pulse-chips">
-              <span className="kb-pulse-chip">
-                AI Agents Active: <strong>{aiActiveCount}</strong>
-              </span>
-              <button
-                type="button"
-                className={`kb-urgent-toggle ${urgentOnly ? 'is-active' : ''}`}
-                onClick={() => setUrgentOnly((prev) => !prev)}
-                title="Filter board to overdue and due-soon (<24h) tasks"
-              >
-                <AlertIcon />
-                <span>
-                  {urgentOnly ? 'Showing Urgent Only' : `Focus Urgent (${urgentCount})`}
-                </span>
-              </button>
+            <div className="kb-nl-wrap">
+              <input
+                className="kb-nl-input"
+                type="text"
+                value={nlQuery}
+                onChange={(event) => setNlQuery(event.target.value)}
+                placeholder='Ask board: e.g. "group by owner", "urgent claude", "stale"...'
+                aria-label="Natural language board query"
+              />
+              {nlQuery && (
+                <button
+                  type="button"
+                  className="kb-nl-clear"
+                  onClick={() => setNlQuery('')}
+                  title="Clear natural language query"
+                >
+                  ×
+                </button>
+              )}
             </div>
+
+            <button
+              type="button"
+              className={`kb-urgent-toggle ${urgentOnly ? 'is-active' : ''}`}
+              onClick={() => setUrgentOnly((prev) => !prev)}
+              title="Filter board to overdue and due-soon (<24h) tasks"
+            >
+              <AlertIcon />
+              <span>{urgentOnly ? 'Urgent Only' : `Urgent (${urgentCount})`}</span>
+            </button>
           </section>
 
           <div className="kb-page-header">
             <h1 className="kb-page-title">
               {visibleTasks.length} {visibleTasks.length === 1 ? 'Task' : 'Tasks'}
+              {nlParsed.groupByOwner ? ' · Grouped by Owner' : ''}
             </h1>
             <button type="button" className="kb-btn kb-btn-primary" onClick={openCreateModal}>
               + New Task
@@ -1015,135 +1478,25 @@ function App() {
           </div>
 
           <div className="kb-board-wrap">
-            <div className="kb-board">
-              {COLUMNS.map((column) => {
-                const columnTasks = visibleTasks.filter((task) => task.status === column.id)
+            <div
+              className="kb-board"
+              style={{
+                gridTemplateColumns: `repeat(${boardLanes.length}, minmax(265px, 1fr))`,
+              }}
+            >
+              {boardLanes.map((lane) => {
+                const laneTasks = visibleTasks.filter(lane.filterFn)
 
                 return (
-                  <section key={column.id} className="kb-column">
+                  <section key={lane.id} className="kb-column">
                     <div className="kb-column-header">
-                      <h2 className="kb-column-title">{column.label}</h2>
-                      <span className="kb-count">{columnTasks.length}</span>
+                      <h2 className="kb-column-title">{lane.label}</h2>
+                      <span className="kb-count">{laneTasks.length}</span>
                     </div>
 
-                    {columnTasks.length === 0 && <p className="kb-empty">No tasks here</p>}
+                    {laneTasks.length === 0 && <p className="kb-empty">No tasks here</p>}
 
-                    {columnTasks.map((task) => {
-                      const dueInfo = getDueStatus(task.dueDate, task.status)
-                      const nextCol = getNextStatus(task.status)
-
-                      return (
-                        <article
-                          key={task.id}
-                          className={[
-                            'kb-card',
-                            task.type === 'bug' ? 'kb-card-bug' : 'kb-card-feature',
-                            dueInfo.tintClass,
-                          ]
-                            .filter(Boolean)
-                            .join(' ')}
-                          tabIndex={0}
-                          role="button"
-                          onClick={() => openEditModal(task)}
-                          onKeyDown={(event) => {
-                            if (event.key === 'Enter' && event.target === event.currentTarget) {
-                              openEditModal(task)
-                            }
-                          }}
-                        >
-                          {/* Top row: task id + type badge */}
-                          <div className="kb-card-top">
-                            <span className="kb-task-id">#{displayId(task.id)}</span>
-                            <div className="kb-card-badges">
-                              {task.contextTool && (
-                                <span className="kb-tool-pill" title="Target AI tool">
-                                  {task.contextTool}
-                                </span>
-                              )}
-                              <span
-                                className={
-                                  task.type === 'bug'
-                                    ? 'kb-badge kb-badge-bug'
-                                    : 'kb-badge kb-badge-feature'
-                                }
-                              >
-                                {task.type === 'bug' ? <BugIcon /> : <SparkleIcon />}
-                                {task.type === 'bug' ? 'Bug' : 'Feature'}
-                              </span>
-                            </div>
-                          </div>
-
-                          {/* Title + description preview */}
-                          <h3 className="kb-card-title">{task.title}</h3>
-                          {task.description && <p className="kb-card-desc">{task.description}</p>}
-
-                          {/* Meta row: Copy Context + One-Click Stage Advance */}
-                          <div className="kb-meta">
-                            <button
-                              type="button"
-                              className="kb-copy-btn"
-                              onClick={(event) => handleCopyContext(task, event)}
-                              title="Copy Markdown prompt context"
-                            >
-                              <CopyIcon />
-                              Copy Context
-                            </button>
-
-                            {nextCol && (
-                              <button
-                                type="button"
-                                className="kb-advance-btn"
-                                onClick={(event) => handleAdvanceStage(task, event)}
-                                title={`Move directly to ${nextCol.label}`}
-                              >
-                                → {nextCol.label}
-                              </button>
-                            )}
-                          </div>
-
-                          {/* Bottom row: avatar, due date, handoff */}
-                          <div className="kb-card-bottom">
-                            <span
-                              className="kb-avatar"
-                              style={AVATAR_COLORS[task.assignee]}
-                              title={task.assignee}
-                            >
-                              {getInitials(task.assignee)}
-                            </span>
-
-                            {task.dueDate && (
-                              <span
-                                className={`kb-due ${dueInfo.tintClass ? `kb-due-pill ${dueInfo.tintClass}` : ''}`}
-                                title={dueInfo.label}
-                              >
-                                <CalendarIcon />
-                                {formatDate(task.dueDate)}
-                                {dueInfo.isOverdue && <AlertIcon />}
-                              </span>
-                            )}
-
-                            <div className="kb-spacer" />
-
-                            <select
-                              className="kb-handoff"
-                              value=""
-                              aria-label={`Hand off ${task.title}`}
-                              onClick={(event) => event.stopPropagation()}
-                              onChange={(event) => handleHandoff(task.id, event.target.value)}
-                            >
-                              <option value="" disabled>
-                                Hand off to...
-                              </option>
-                              {ASSIGNEES.filter((name) => name !== task.assignee).map((name) => (
-                                <option key={name} value={name}>
-                                  {name}
-                                </option>
-                              ))}
-                            </select>
-                          </div>
-                        </article>
-                      )
-                    })}
+                    {laneTasks.map(renderTaskCard)}
                   </section>
                 )
               })}
@@ -1152,14 +1505,14 @@ function App() {
         </main>
       </div>
 
-      {/* ----- Milestone 12 (secret-sauce): AI Handoff Command Palette ----- */}
+      {/* ----- Quick-Launch Command Palette (Ctrl/Cmd+K) ----- */}
       {isPaletteOpen && (
         <div className="kb-overlay" onClick={() => setIsPaletteOpen(false)}>
           <div
             className="kb-palette"
             onClick={(event) => event.stopPropagation()}
             role="dialog"
-            aria-label="AI Handoff Command Palette"
+            aria-label="Quick Handoff Command Palette"
           >
             <div className="kb-palette-search">
               <CommandIcon />
@@ -1169,7 +1522,7 @@ function App() {
                 type="text"
                 value={paletteQuery}
                 onChange={(event) => setPaletteQuery(event.target.value)}
-                placeholder="Search any task to copy AI context, edit, or advance stage..."
+                placeholder="Search any task to copy context, edit, or advance stage..."
               />
               <button
                 type="button"
@@ -1197,8 +1550,7 @@ function App() {
                         #{displayId(task.id)} {task.title}
                       </span>
                       <span className="kb-palette-sub">
-                        {colLabel} · Owner: {task.assignee}
-                        {task.contextTool ? ` · Tool: ${task.contextTool}` : ''}
+                        {colLabel} · Owner: {task.assignee} · {task.effort || 'S (1d)'}
                       </span>
                     </div>
 
@@ -1247,6 +1599,72 @@ function App() {
         </div>
       )}
 
+      {/* ----- 24h Async Digest & Stale Triage Modal ----- */}
+      {isDigestOpen && (
+        <div className="kb-overlay" onClick={() => setIsDigestOpen(false)}>
+          <div
+            className="kb-modal"
+            onClick={(event) => event.stopPropagation()}
+            role="dialog"
+            aria-label="24-Hour Digest and Stale Triage"
+          >
+            <div className="kb-modal-header">
+              <h2 className="kb-modal-title">Board Digest & Capacity Triage</h2>
+              <button
+                type="button"
+                className="kb-btn kb-btn-secondary kb-btn-sm"
+                onClick={() => setIsDigestOpen(false)}
+              >
+                Close
+              </button>
+            </div>
+
+            <div className="kb-digest-section">
+              <h3>Active Workload vs. WIP Threshold ({WIP_WARN_THRESHOLD} tasks)</h3>
+              <ul className="kb-digest-list">
+                {ASSIGNEES.map((name) => {
+                  const count = activeCountsByAssignee[name] || 0
+                  const over = count > WIP_WARN_THRESHOLD
+                  return (
+                    <li key={name}>
+                      <strong>{name}:</strong> {count} active task{count === 1 ? '' : 's'}{' '}
+                      {over ? '— bottleneck risk (consider handoff)' : '— within capacity'}
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+
+            <div className="kb-digest-section">
+              <h3>Stale Tasks Requiring Triage ({staleTasks.length})</h3>
+              {staleTasks.length === 0 ? (
+                <p className="kb-digest-muted">No stale active cards detected.</p>
+              ) : (
+                <ul className="kb-digest-list">
+                  {staleTasks.map((t) => (
+                    <li key={t.id}>
+                      <strong>#{displayId(t.id)} {t.title}</strong> ({t.assignee}) — open for 5+ days; suggest splitting scope or updating handoff context.
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+
+            <div className="kb-digest-section">
+              <h3>Completed & Review Queue</h3>
+              <ul className="kb-digest-list">
+                <li>
+                  <strong>In Review:</strong> {tasks.filter((t) => t.status === 'review').length} task(s) awaiting sign-off
+                </li>
+                <li>
+                  <strong>Completed:</strong> {doneCount} of {tasks.length} task(s) shipped ({completionPct}%)
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* ----- Task Create / Edit Modal ----- */}
       {isModalOpen && (
         <div className="kb-overlay" onClick={closeModal}>
@@ -1257,15 +1675,32 @@ function App() {
           >
             <div className="kb-modal-header">
               <h2 className="kb-modal-title">{editingId === null ? 'New task' : 'Edit task'}</h2>
-              <button
-                type="button"
-                className="kb-btn kb-btn-secondary kb-btn-sm"
-                onClick={(event) => handleCopyContext(form, event)}
-              >
-                <CopyIcon />
-                Copy Context
-              </button>
+              <div className="kb-modal-header-actions">
+                <button
+                  type="button"
+                  className="kb-btn kb-btn-secondary kb-btn-sm"
+                  onClick={handleApplyAutoEnrich}
+                  title="Auto-populate tags, effort, and checklist from title"
+                >
+                  Auto-Enrich
+                </button>
+                <button
+                  type="button"
+                  className="kb-btn kb-btn-secondary kb-btn-sm"
+                  onClick={(event) => handleCopyContext(form, event)}
+                >
+                  <CopyIcon />
+                  Copy Context
+                </button>
+              </div>
             </div>
+
+            {wipWarning && (
+              <div className="kb-wip-banner" role="alert">
+                <AlertIcon />
+                <span>{wipWarning}</span>
+              </div>
+            )}
 
             <label className="kb-label">
               Title
@@ -1379,6 +1814,19 @@ function App() {
               </label>
             </div>
 
+            {Array.isArray(form.checklist) && form.checklist.length > 0 && (
+              <div className="kb-checklist-box">
+                <div className="kb-checklist-title">
+                  Enriched Checklist ({form.effort || 'S (1d)'})
+                </div>
+                <ul className="kb-checklist-items">
+                  {form.checklist.map((step, idx) => (
+                    <li key={`${step}-${idx}`}>{step}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
             {/* Milestone 9: Markdown Context block + last updated hint */}
             <div className="kb-label">
               <div className="kb-context-label-row">
@@ -1439,7 +1887,7 @@ const css = `
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 14px;
   height: 52px;
   padding: 0 20px;
   background: #FFFFFF;
@@ -1472,7 +1920,7 @@ const css = `
 .kb-cmd-trigger {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   padding: 5px 10px;
   font-size: 12px;
   font-weight: 600;
@@ -1578,7 +2026,6 @@ const css = `
   background: #F8FAFC;
   border: 1px solid #E2E8F0;
   border-radius: 8px;
-  transition: border-color 0.15s ease, background 0.15s ease;
 }
 .kb-deliverable-card.is-ready {
   background: #F0FDF9;
@@ -1646,13 +2093,13 @@ const css = `
   outline: none;
 }
 
-/* Milestone 12 (secret-sauce): Sprint Readiness & Focus Strip */
+/* Sprint Readiness & NL Query Bar */
 .kb-pulse-bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   margin-bottom: 16px;
   padding: 10px 14px;
   background: #FFFFFF;
@@ -1661,7 +2108,7 @@ const css = `
 }
 .kb-pulse-progress {
   flex: 1;
-  min-width: 220px;
+  min-width: 190px;
 }
 .kb-pulse-labels {
   display: flex;
@@ -1690,24 +2137,43 @@ const css = `
   border-radius: 999px;
   transition: width 0.25s ease;
 }
-.kb-pulse-chips {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.kb-nl-wrap {
+  position: relative;
+  flex: 1.2;
+  min-width: 220px;
 }
-.kb-pulse-chip {
-  padding: 5px 10px;
-  font-size: 12px;
-  color: #475569;
+.kb-nl-input {
+  width: 100%;
+  padding: 7px 28px 7px 11px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: #0F172A;
   background: #F8FAFC;
-  border: 1px solid #E2E8F0;
+  border: 1px solid #CBD5E1;
   border-radius: 8px;
+}
+.kb-nl-input:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: #0E9384;
+  box-shadow: 0 0 0 2px rgba(14, 147, 132, 0.16);
+}
+.kb-nl-clear {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: #64748B;
+  font-size: 15px;
+  cursor: pointer;
 }
 .kb-urgent-toggle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 6px 11px;
   font-size: 12px;
   font-weight: 600;
   font-family: inherit;
@@ -1813,7 +2279,7 @@ const css = `
   color: #94A3B8;
 }
 
-/* Cards: colored top edge by type + due-date tinting */
+/* Cards: colored top edge by type + due-date tinting + status halos */
 .kb-card {
   display: block;
   margin-bottom: 10px;
@@ -1832,6 +2298,22 @@ const css = `
   transform: translateY(-1px);
 }
 .kb-card:focus-visible { outline: 2px solid #0E9384; outline-offset: 2px; }
+
+/* Confidence & Status Halos */
+.kb-card.halo-executing {
+  box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.45);
+  animation: kb-pulse-amber 2.2s infinite;
+}
+.kb-card.halo-ready {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.45);
+}
+.kb-card.halo-risk {
+  box-shadow: 0 0 0 2px rgba(225, 29, 72, 0.45);
+}
+@keyframes kb-pulse-amber {
+  0%, 100% { box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
+  50% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.7); }
+}
 
 /* Milestone 8: Due-date automatic card tints */
 .kb-card.due-safe {
@@ -1862,16 +2344,36 @@ const css = `
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  flex-wrap: wrap;
 }
 .kb-task-id { font-size: 12px; font-weight: 600; color: #64748B; }
-.kb-tool-pill {
-  padding: 2px 7px;
+.kb-conf-pill {
+  padding: 1px 6px;
   font-size: 10px;
-  font-weight: 600;
-  color: #475569;
-  background: #F1F5F9;
-  border: 1px solid #E2E8F0;
+  font-weight: 700;
   border-radius: 999px;
+  background: #F1F5F9;
+  color: #475569;
+}
+.kb-conf-executing {
+  background: #FEF3C7;
+  color: #92400E;
+}
+.kb-conf-ready {
+  background: #D1FAE5;
+  color: #065F46;
+}
+.kb-conf-risk {
+  background: #FFE4E6;
+  color: #9F1239;
+}
+.kb-stale-pill {
+  padding: 1px 6px;
+  font-size: 10px;
+  font-weight: 700;
+  border-radius: 999px;
+  background: #EDE9FE;
+  color: #5B21B6;
 }
 .kb-badge {
   display: inline-flex;
@@ -1910,7 +2412,7 @@ const css = `
   margin-top: 10px;
 }
 
-/* Milestone 10: Copy Context button + Milestone 12 Stage Advance button */
+/* Milestone 10: Copy Context button + Stage Advance button */
 .kb-copy-btn {
   display: inline-flex;
   align-items: center;
@@ -1924,7 +2426,6 @@ const css = `
   border: 1px solid #CBD5E1;
   border-radius: 5px;
   cursor: pointer;
-  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
 }
 .kb-copy-btn:hover {
   color: #0E9384;
@@ -2008,7 +2509,7 @@ const css = `
 .kb-handoff:hover { background: #F1F5F9; }
 .kb-handoff:focus { outline: 2px solid #0E9384; outline-offset: 1px; }
 
-/* Command Palette (Milestone 12 Secret Sauce) */
+/* Command Palette */
 .kb-palette {
   width: 100%;
   max-width: 600px;
@@ -2131,7 +2632,65 @@ const css = `
   gap: 12px;
   margin-bottom: 18px;
 }
+.kb-modal-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .kb-modal-title { margin: 0; font-size: 18px; font-weight: 700; }
+.kb-wip-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 9px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9F1239;
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  border-radius: 8px;
+}
+.kb-checklist-box {
+  margin-bottom: 14px;
+  padding: 10px 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 8px;
+}
+.kb-checklist-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 6px;
+}
+.kb-checklist-items {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 12px;
+  color: #475569;
+}
+.kb-digest-section {
+  margin-bottom: 14px;
+}
+.kb-digest-section h3 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #1E293B;
+}
+.kb-digest-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #334155;
+}
+.kb-digest-muted {
+  margin: 0;
+  font-size: 13px;
+  color: #64748B;
+}
 .kb-label {
   display: block;
   margin-bottom: 14px;
