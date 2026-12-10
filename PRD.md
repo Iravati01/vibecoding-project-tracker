@@ -95,10 +95,7 @@ You build this tracker on your own, but you don't vibecode alone: the AI tools y
 
 | Slot | Name | Role |
 |---|---|---|
-| You | `<TODO your name>` | GitHub handle: `<TODO>` |
-| AI teammate 1 | `<TODO e.g. Claude>` | `<TODO what you hand it, e.g. "scaffolding and refactors">` |
-| AI teammate 2 | `<TODO e.g. Cursor>` | `<TODO>` |
-| AI teammate 3 (optional) | `<TODO>` | `<TODO>` |
+| You | `Iravati Dhavale` | GitHub handle: `Iravati01` |
 
 These names become the **only** allowed values for `Task.assignee`. No auth, just a dropdown. Copy the same names into the `TEAM` constant in `src/App.jsx`.
 
